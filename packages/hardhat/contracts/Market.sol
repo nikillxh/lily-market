@@ -20,7 +20,7 @@ contract Market {
 
 // Trader definition
     mapping (address => uint256) public traderCapital;
-    mapping (address => mapping(uint256 trackID => uint256)) public traderTV;
+    mapping (address => mapping(uint256 trackID => uint256)) public traderTotalVolume;
     mapping (address => mapping(uint256 trackID => uint256)) public traderShare;
 
 // Market info
@@ -83,7 +83,7 @@ contract Market {
     }
 
 // User staking credits
-    function investVol() public payable {
+    function investVolume() public payable {
         require (msg.value > 0, "Send some credits");
         traderCapital[msg.sender] += msg.value;
     }
@@ -92,7 +92,7 @@ contract Market {
     function buy(uint256 trackID, uint256 amount) public marketOnline returns (bool) {
         uint256 price = buyCalculate(trackID);
         require(amount >= price, "Insufficient funds!");
-        require(traderTV[msg.sender][trackID] >= amount, "Not enuf shares");
+        require(traderTotalVolume[msg.sender][trackID] >= amount, "Not enuf shares");
         traderCapital[msg.sender] -= price;
         traderShare[msg.sender][trackID] += 1;
         traderShare[msg.sender][trackID] += 1;

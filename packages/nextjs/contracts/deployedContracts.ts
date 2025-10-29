@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   31337: {
     Market: {
-      address: "0x610178dA211FEF7D417bC0e6FeD39F05609AD788",
+      address: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
       abi: [
         {
           inputs: [
@@ -42,98 +42,6 @@ const deployedContracts = {
         },
         {
           inputs: [],
-          name: "PRBMathSD59x18__DivInputTooSmall",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "rAbs",
-              type: "uint256",
-            },
-          ],
-          name: "PRBMathSD59x18__DivOverflow",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "int256",
-              name: "x",
-              type: "int256",
-            },
-          ],
-          name: "PRBMathSD59x18__Exp2InputTooBig",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "int256",
-              name: "x",
-              type: "int256",
-            },
-          ],
-          name: "PRBMathSD59x18__ExpInputTooBig",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "int256",
-              name: "x",
-              type: "int256",
-            },
-          ],
-          name: "PRBMathSD59x18__LogInputTooSmall",
-          type: "error",
-        },
-        {
-          inputs: [],
-          name: "PRBMathSD59x18__MulInputTooSmall",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "rAbs",
-              type: "uint256",
-            },
-          ],
-          name: "PRBMathSD59x18__MulOverflow",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "prod1",
-              type: "uint256",
-            },
-          ],
-          name: "PRBMath__MulDivFixedPointOverflow",
-          type: "error",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "prod1",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "denominator",
-              type: "uint256",
-            },
-          ],
-          name: "PRBMath__MulDivOverflow",
-          type: "error",
-        },
-        {
-          inputs: [],
           name: "B",
           outputs: [
             {
@@ -149,11 +57,35 @@ const deployedContracts = {
           inputs: [
             {
               internalType: "uint256",
-              name: "_trackID",
+              name: "trackID",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "amount",
               type: "uint256",
             },
           ],
-          name: "TrackPayout",
+          name: "buy",
+          outputs: [
+            {
+              internalType: "bool",
+              name: "",
+              type: "bool",
+            },
+          ],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "trackID",
+              type: "uint256",
+            },
+          ],
+          name: "buyCalculate",
           outputs: [
             {
               internalType: "uint256",
@@ -167,150 +99,44 @@ const deployedContracts = {
         {
           inputs: [
             {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
+              internalType: "string",
+              name: "_marketTrack",
+              type: "string",
             },
             {
               internalType: "uint256",
-              name: "amount",
+              name: "_id",
               type: "uint256",
             },
           ],
-          name: "buyNoShares",
-          outputs: [],
-          stateMutability: "nonpayable",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "buyYesShares",
-          outputs: [],
-          stateMutability: "nonpayable",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "qYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "qNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "calculateBuyCostNo",
+          name: "createDefaultMarket",
           outputs: [
             {
-              internalType: "uint256",
-              name: "_finalCost",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "pure",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "qYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "qNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "calculateBuyCostYes",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "_finalCost",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "pure",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "qYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "qNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "calculateSellRevenueNo",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "revenue",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "pure",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "qYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "qNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "calculateSellRevenueYes",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "revenue",
-              type: "uint256",
+              components: [
+                {
+                  internalType: "uint256",
+                  name: "id",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "volume",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "shares",
+                  type: "uint256",
+                },
+                {
+                  internalType: "string",
+                  name: "marketTrack",
+                  type: "string",
+                },
+              ],
+              internalType: "struct Market.Track",
+              name: "",
+              type: "tuple",
             },
           ],
           stateMutability: "pure",
@@ -330,27 +156,10 @@ const deployedContracts = {
           type: "function",
         },
         {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "qYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "qNo",
-              type: "uint256",
-            },
-          ],
-          name: "getProbability",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "prob",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "pure",
+          inputs: [],
+          name: "investVol",
+          outputs: [],
+          stateMutability: "payable",
           type: "function",
         },
         {
@@ -393,57 +202,14 @@ const deployedContracts = {
           type: "function",
         },
         {
-          inputs: [],
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "_trackID",
+              type: "uint256",
+            },
+          ],
           name: "resolveMarket",
-          outputs: [],
-          stateMutability: "nonpayable",
-          type: "function",
-        },
-        {
-          inputs: [],
-          name: "resolver",
-          outputs: [
-            {
-              internalType: "address",
-              name: "",
-              type: "address",
-            },
-          ],
-          stateMutability: "view",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "sellNoShares",
-          outputs: [],
-          stateMutability: "nonpayable",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
-              type: "uint256",
-            },
-          ],
-          name: "sellYesShares",
           outputs: [],
           stateMutability: "nonpayable",
           type: "function",
@@ -459,13 +225,6 @@ const deployedContracts = {
             },
           ],
           stateMutability: "view",
-          type: "function",
-        },
-        {
-          inputs: [],
-          name: "stake",
-          outputs: [],
-          stateMutability: "payable",
           type: "function",
         },
         {
@@ -510,84 +269,12 @@ const deployedContracts = {
         {
           inputs: [
             {
-              internalType: "address",
-              name: "",
-              type: "address",
-            },
-            {
               internalType: "uint256",
               name: "trackID",
               type: "uint256",
             },
           ],
-          name: "trackCredits",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "view",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "address",
-              name: "",
-              type: "address",
-            },
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-          ],
-          name: "trackNoShares",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "view",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-          ],
-          name: "trackProbability",
-          outputs: [
-            {
-              internalType: "uint256",
-              name: "",
-              type: "uint256",
-            },
-          ],
-          stateMutability: "view",
-          type: "function",
-        },
-        {
-          inputs: [
-            {
-              internalType: "address",
-              name: "",
-              type: "address",
-            },
-            {
-              internalType: "uint256",
-              name: "trackID",
-              type: "uint256",
-            },
-          ],
-          name: "trackYesShares",
+          name: "trackVolume",
           outputs: [
             {
               internalType: "uint256",
@@ -615,42 +302,12 @@ const deployedContracts = {
             },
             {
               internalType: "uint256",
-              name: "yesShares",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "noShares",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "buyYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "sellYes",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "buyNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "sellNo",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "probability",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
               name: "volume",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "shares",
               type: "uint256",
             },
             {
@@ -684,12 +341,54 @@ const deployedContracts = {
         {
           inputs: [
             {
+              internalType: "address",
+              name: "",
+              type: "address",
+            },
+            {
               internalType: "uint256",
-              name: "_eventID",
+              name: "trackID",
               type: "uint256",
             },
           ],
-          name: "withdraw",
+          name: "traderShare",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "",
+              type: "address",
+            },
+            {
+              internalType: "uint256",
+              name: "trackID",
+              type: "uint256",
+            },
+          ],
+          name: "traderTV",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "withDraw",
           outputs: [
             {
               internalType: "bool",
@@ -700,15 +399,11 @@ const deployedContracts = {
           stateMutability: "nonpayable",
           type: "function",
         },
-        {
-          stateMutability: "payable",
-          type: "receive",
-        },
       ],
       inheritedFunctions: {},
     },
     MarketCreator: {
-      address: "0x8A791620dd6260079BF849Dc5567aDC3F2FdC318",
+      address: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
       abi: [
         {
           anonymous: false,
