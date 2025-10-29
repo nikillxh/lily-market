@@ -50,3 +50,22 @@ Run smart contract test with `yarn hardhat:test`
 - Edit your smart contracts in `packages/hardhat/contracts`
 - Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
 - Edit your deployment scripts in `packages/hardhat/deploy`
+
+# Lily-market
+in the Lily market what we are doing is basically there is more choices in the prediction market not the standard two option sometime you get bored from the 2 option to make it interesting we made a market where you have more option because the number is never is yes and no it will be in range the prediction market is yet being completely explored this is one of the type which is yet to be explored where you can have more options 
+the curve we are using is y = x^2+100 
+if you are early you can get the shares in very less amount 
+and the unique thing is if you win the pool in this diverse set of the options the profit is insane 
+basically how you explore this is the winner person will get his intial investment back plus he will get the profit from the loosing options 
+
+let take an example of 2 users 
+user 1: invested 2 eth , 500 shares 
+user 2 :invested 3 eth ,1000 shares
+
+if both the user will win then the outcome will depend on the loosing pool let say loosing pool have total 3 eth then the profit for both the users are 
+ user1: 2 (intial investment) + 3*(500/1500) = 3 eth
+ user 2: 3(intial investment) + 3*(1000/1500) = 5 eth 
+
+ # use cases 
+ 
+
