@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   31337: {
     Market: {
-      address: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      address: "0x3Aa5ebB10DC797CAC828524e59A333d0A371443c",
       abi: [
         {
           inputs: [
@@ -58,11 +58,6 @@ const deployedContracts = {
             {
               internalType: "uint256",
               name: "trackID",
-              type: "uint256",
-            },
-            {
-              internalType: "uint256",
-              name: "amount",
               type: "uint256",
             },
           ],
@@ -157,7 +152,7 @@ const deployedContracts = {
         },
         {
           inputs: [],
-          name: "investVol",
+          name: "investVolume",
           outputs: [],
           stateMutability: "payable",
           type: "function",
@@ -375,7 +370,7 @@ const deployedContracts = {
               type: "uint256",
             },
           ],
-          name: "traderTV",
+          name: "traderTotalVolume",
           outputs: [
             {
               internalType: "uint256",
@@ -403,7 +398,7 @@ const deployedContracts = {
       inheritedFunctions: {},
     },
     MarketCreator: {
-      address: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      address: "0x9A9f2CCfdE556A7E9Ff0848998Aa4a0CFD8863AE",
       abi: [
         {
           anonymous: false,

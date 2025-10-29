@@ -89,10 +89,9 @@ contract Market {
     }
 
 // User voting
-    function buy(uint256 trackID, uint256 amount) public marketOnline returns (bool) {
+    function buy(uint256 trackID) public marketOnline returns (bool) {
         uint256 price = buyCalculate(trackID);
-        require(amount >= price, "Insufficient funds!");
-        require(traderTotalVolume[msg.sender][trackID] >= amount, "Not enuf shares");
+        require(traderCapital[msg.sender] >= price, "Insufficient funds!");
         traderCapital[msg.sender] -= price;
         traderShare[msg.sender][trackID] += 1;
         traderShare[msg.sender][trackID] += 1;
@@ -112,8 +111,8 @@ contract Market {
     }
 
 // Resolve
-    function resolveMarket(uint256 _trackID) public marketOnline {
-        require(block.timestamp >= deadline, "Deadline not hit");
+    function resolveMarket(uint256 _trackID) public {
+    //    require(block.timestamp >= deadline, "Deadline not hit");
         marketResolved = true;
 
         losingShares = totalVolume - tracks[_trackID].volume;
