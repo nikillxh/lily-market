@@ -1,52 +1,99 @@
-# 🏗 Scaffold-ETH 2 Frontend
+# 🌸 Lily Market
 
-<img src=".././pics/Homepage.png" alt="Quantum Market Illustration" height="auto" />
+## 🧭 Overview
+**Lily Market** reimagines the traditional prediction market model.
 
-## Requirements
+Most existing prediction markets are **binary** — you can only choose between two outcomes like *Yes* or *No*.  
+But real-world outcomes are rarely that simple.
 
-Before you begin, you need to install the following tools:
+Lily Market introduces **multi-outcome prediction markets**, where participants can choose from a **range of possible outcomes** instead of just two.  
+For example, instead of predicting *“Will the temperature exceed 30°C?”*, you could predict one of several ranges:
+- 26–28°C  
+- 28–30°C  
+- 30–32°C  
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+This makes the prediction process more **realistic, engaging, and dynamic**.  
+This type of market is still largely unexplored — and **Lily Market** is one of the first to experiment with it.
 
-## How to run
+---
 
-Follow the steps below:
+## ⚙️ Market Mechanism
+The pricing curve used in Lily Market is defined as:
 
-1. Install dependencies if it was skipped in CLI:
+\[
+y = x^2 + 100
+\]
 
-```
-cd prediction
-yarn install
-```
+This means that **the earlier you join**, the **cheaper your shares** will be.  
+As more participants buy shares, the price increases quadratically — creating a natural **early-entry incentive**.
 
-2. Run a local network in the first terminal:
+The **unique reward structure** of Lily Market ensures that:
+- If you predict the winning outcome, you receive your **initial investment back**.
+- Plus, you earn a **proportional share of the losing pools’ total investment**.
 
-```
-yarn chain
-```
+Your profit is determined by the **number of winning shares** you hold relative to all winners.
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+---
 
-3. On a second terminal, deploy the test contract:
+## 💡 Example
 
-```
-yarn deploy
-```
+Let’s understand the reward system with a simple example:
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+| User  | Investment | Shares | Outcome |
+|:------|:------------|:--------|:---------|
+| User 1 | 2 ETH | 500 | ✅ Won |
+| User 2 | 3 ETH | 1000 | ✅ Won |
 
-1. On a third terminal, start NextJS app:
+Suppose the **losing pools** collectively hold **3 ETH**.  
+The total winning shares are **1500** (500 + 1000).
 
-```
-yarn start
-```
+### Reward Calculation
+- **User 1:**
+  \[
+  2 + 3 \times \frac{500}{1500} = 3 \text{ ETH}
+  \]
+- **User 2:**
+  \[
+  3 + 3 \times \frac{1000}{1500} = 5 \text{ ETH}
+  \]
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+Thus:
+- User 1 earns **1 ETH profit**  
+- User 2 earns **2 ETH profit**
 
-Run smart contract test with `yarn hardhat:test`
+In diverse outcome markets, the **potential upside** can be massive — especially if fewer participants choose the winning option.
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+---
+
+## 🌟 Key Features
+
+- **🌀 Always-on liquidity** → No need for dedicated market makers. The pricing curve handles liquidity automatically.  
+- **⚡ Early advantage** → Earlier participants buy cheaper shares and enjoy higher percentage returns.  
+- **🚀 Uncapped upside** → Unlike traditional prediction markets capped at $1/share, outcomes in Lily Market can appreciate far beyond that limit.  
+- **🌐 Viral incentives** → Participants benefit when they bring more users into markets they believe in — increasing liquidity and potential rewards.
+
+---
+
+## 🧩 Use Cases
+
+**Multi-outcome prediction markets** can be applied across many domains:
+
+- 🗳️ **Elections:** Predict which candidate (out of *n* contenders) will win.  
+- 🏏 **Sports:** Predict which cricket player (out of 11) will score a century.  
+- 💰 **Finance:** Predict the price range of Bitcoin or ETH at month-end.  
+- 🎬 **Entertainment:** Predict award winners across multiple categories (e.g., *Best Actor*, *Best Director*).
+
+---
+
+## 🧠 Summary
+
+**Lily Market** brings innovation to prediction markets by:
+- Expanding from binary to **multi-outcome predictions**
+- Introducing a **quadratic pricing curve** for fair early participation
+- Enabling **proportional reward sharing** among winners
+- Offering **uncapped potential returns**
+
+> 🌸 *In Lily Market, more outcomes mean more excitement — and bigger opportunities for smart predictors.*
+
+ 
+
